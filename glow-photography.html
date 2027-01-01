@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Glow Photography Studio | Tirupati</title>
+
+  <style>
+    :root {
+      --brand: #d6b56d;
+      --brand-dark: #111827;
+      --gold: #d6b56d;
+      --ink: #25232a;
+      --paper: #fff9f0;
+      --muted: #756f70;
+      --blush: #f5eae7;
+      --dark: #111827;
+      --rose: #e8c9d2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: var(--dark);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav ul a {
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background:
+        radial-gradient(circle at top right, #35445e, transparent 45%),
+        linear-gradient(135deg, #111827, #20283a, #111827);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "✦";
+      position: absolute;
+      top: 15%;
+      left: 12%;
+      color: var(--gold);
+      font-size: 55px;
+      opacity: 0.5;
+    }
+
+    .hero::after {
+      content: "✧";
+      position: absolute;
+      bottom: 15%;
+      right: 12%;
+      color: var(--rose);
+      font-size: 65px;
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      animation: rise 1s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #eee8e0;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-tag {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background: var(--gold);
+      color: var(--dark);
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid var(--gold);
+    }
+
+    .btn:hover {
+      background: #f0d59b;
+      transform: translateY(-4px);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* COMMON SECTION */
+    section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: #a77e37;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ABOUT */
+    .about-section {
+      background: var(--paper);
+    }
+
+    .about {
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    .about-decoration {
+      margin-top: 25px;
+      color: #a77e37;
+      font-size: 28px;
+    }
+
+    /* MENU */
+    .menu {
+      background: var(--dark);
+    }
+
+    .menu .section-title {
+      color: white;
+    }
+
+    .menu .section-subtitle {
+      color: #d7d2d0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--paper);
+      padding: 30px 22px;
+      border-radius: 15px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 12px 28px rgba(214,181,109,0.2);
+    }
+
+    .card .symbol {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      background: var(--blush);
+    }
+
+    .review-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .review-card {
+      background: var(--paper);
+      padding: 28px;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid #e4d1c7;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+      transition: 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .review-card .quote {
+      font-size: 35px;
+      color: #a77e37;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .review-card h4 {
+      color: var(--dark);
+      margin-top: 15px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--dark);
+      text-align: center;
+      color: white;
+    }
+
+    .contact .section-title {
+      color: white;
+    }
+
+    .contact .section-subtitle {
+      color: #d7d2d0;
+    }
+
+    .contact-details {
+      max-width: 700px;
+      margin: auto;
+      background: #202a3c;
+      padding: 35px;
+      border-radius: 18px;
+      border: 1px solid #8c7449;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .contact-details p {
+      margin: 17px 0;
+      color: #eee8e0;
+    }
+
+    .contact-details strong {
+      color: var(--gold);
+    }
+
+    .contact-details a:not(.btn) {
+      color: white;
+    }
+
+    .contact-buttons {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .call-btn {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .chat-btn {
+      background: #25D366;
+      color: white;
+      border-color: #25D366;
+    }
+
+    .chat-btn:hover {
+      background: #168c43;
+    }
+
+    /* FLOATING WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 99;
+      transition: 0.3s;
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.12);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #080d17;
+      color: white;
+      text-align: center;
+      padding: 27px 15px;
+      font-size: 14px;
+      border-top: 1px solid var(--gold);
+    }
+
+    footer span {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 10px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      nav ul {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav ul a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 70vh;
+      }
+
+      .hero h1 {
+        font-size: 37px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+
+      .contact-details {
+        padding: 25px 15px;
+      }
+
+      .contact-buttons {
+        flex-direction: column;
+      }
+
+      .contact-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Glow <span>Photography Studio</span></div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="hero-tag">Photography • Creativity • Memories</div>
+
+      <h1>Welcome to <span>Glow</span> Photography Studio</h1>
+
+      <p>
+        Every picture tells a story.
+        We capture your beautiful moments and turn them
+        into memories that last forever.
+      </p>
+
+      <a href="#menu" class="btn">Explore Our Services →</a>
+
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about">
+
+      <h2 class="section-title">About <span>Us</span></h2>
+
+      <p class="section-subtitle">
+        Capturing beautiful moments in Tirupati
+      </p>
+
+      <p>
+        Glow Photography Studio is a photography studio
+        based in Tirupati, Andhra Pradesh. We focus on
+        capturing special moments, meaningful celebrations
+        and beautiful memories through photography.
+        Explore our photography services and contact us
+        to discuss your requirements.
+      </p>
+
+      <div class="about-decoration">✦ Capture • Cherish • Remember ✦</div>
+
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+
+    <h2 class="section-title">Our <span>Menu</span></h2>
+
+    <p class="section-subtitle">
+      Explore our photography services
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="symbol">💍</div>
+        <h3>Wedding Photography</h3>
+        <p>
+          Capture the special moments and celebrations
+          of your wedding day.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">❤️</div>
+        <h3>Pre-Wedding Photography</h3>
+        <p>
+          Preserve beautiful memories before
+          your wedding celebration.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">🎂</div>
+        <h3>Birthday Photography</h3>
+        <p>
+          Save the fun and memorable moments
+          of your birthday celebrations.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">📸</div>
+        <h3>Portrait Photography</h3>
+        <p>
+          Beautiful individual and family
+          portrait photography.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">🎉</div>
+        <h3>Event Photography</h3>
+        <p>
+          Capture memorable moments from
+          your special events and functions.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">🌷</div>
+        <h3>Maternity Photography</h3>
+        <p>
+          Preserve meaningful memories
+          of your maternity journey.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+
+    <h2 class="section-title">Customer <span>Reviews</span></h2>
+
+    <p class="section-subtitle">
+      What our customers say
+    </p>
+
+    <p class="review-note">
+      Genuine customer reviews will be added after feedback is received.
+    </p>
+
+    <div class="cards">
+
+      <div class="review-card">
+        <div class="quote">“</div>
+        <p>Customer feedback will appear here.</p>
+        <h4>Customer Review 1</h4>
+      </div>
+
+      <div class="review-card">
+        <div class="quote">“</div>
+        <p>Customer feedback will appear here.</p>
+        <h4>Customer Review 2</h4>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+
+    <h2 class="section-title">Contact <span>Us</span></h2>
+
+    <p class="section-subtitle">
+      Let's capture your beautiful moments!
+    </p>
+
+    <div class="contact-details">
+
+      <p>
+        <strong>Studio Name</strong><br>
+        Glow Photography Studio
+      </p>
+
+      <p>
+        <strong>Address</strong><br>
+        Raghavendra Nagar, Rajiv Gandhi Colony Road,
+        Satyanarayana Puram, Tirupati - 517501
+      </p>
+
+      <p>
+        <strong>Phone</strong><br>
+        <a href="tel:+919912970140">+91 99129 70140</a>
+      </p>
+
+      <p>
+        <strong>Opening Hours</strong><br>
+        10:00 AM – 8:00 PM
+      </p>
+
+      <div class="contact-buttons">
+
+        <a href="tel:+919912970140" class="btn call-btn">
+          ☎ Call Us
+        </a>
+
+        <a
+          href="https://wa.me/919912970140?text=Hello%20Glow%20Photography%20Studio%2C%20I%20would%20like%20to%20know%20about%20your%20photography%20services."
+          class="btn chat-btn"
+          target="_blank"
+          rel="noopener"
+        >
+          Chat on WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLOATING WHATSAPP -->
+  <a
+    href="https://wa.me/919912970140?text=Hello%20Glow%20Photography%20Studio%2C%20I%20am%20interested%20in%20your%20photography%20services."
+    class="whatsapp"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+  >
+    ☎
+  </a>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      © 2027 <span>Glow Photography Studio</span>.
+      All Rights Reserved.
+    </p>
+
+    <p>Capturing Moments • Creating Memories</p>
+
+    <p>Tirupati, Andhra Pradesh</p>
+
+  </footer>
+
+</body>
+</html>
